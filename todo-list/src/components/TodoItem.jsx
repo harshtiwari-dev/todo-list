@@ -13,7 +13,7 @@ function TodoItem({ text , id , onDelete , onToggle , completed }) {
     return (
         <div className="todo-item">
             <input type="checkbox" onChange={handleToggle} checked = {completed}/>
-            <p className="todo-text">{text}</p>
+            <p className={completed ? "todo-done todo-text" :"todo-text" }>{text}</p>
             <button className = "del-btn" onClick={handleDelete}>Delete</button>
             
         </div>
