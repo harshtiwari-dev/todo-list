@@ -1,16 +1,26 @@
-import { useState } from 'react'
+import { useState ,useEffect } from 'react'
 import './App.css'
 import TodoInput from './components/TodoInput'
 import TodoItem from './components/TodoItem'
 
 function App() {
 
-  const [todos, setTodos] = useState([{ id: "1", title: "Gym Jaana", completed: false }, { id: "2", title: "Padhai Karna", completed: true }, { id: "3", title: "Code", completed: false },])
+  const [todos, setTodos] = useState(()=>{
+    const saved = localStorage.getItem("todos")
+    return saved !== null ? JSON.parse(saved) : [{ id: "1", title: "Gym Jaana", completed: false }, { id: "2", title: "Padhai Karna", completed: true }, { id: "3", title: "Code", completed: false }]
+  })
+  
+  
+  useEffect(() => {
+  localStorage.setItem("todos", JSON.stringify(todos))
+}, [todos])
 
   function handleTodo(text) {
     const newTodo = { id: crypto.randomUUID(), title: text, completed: false }
-    setTodos([...todos, newTodo]);
+    const updated = [...todos, newTodo];
+    setTodos(updated);
   }
+
 
   function handleDelete(id) {
     const afterDel = todos.filter((todo) => todo.id !== id);
