@@ -24,6 +24,13 @@ function App() {
     setTodos(afterToggle);
   }
 
+  function handleUpdate(id , text){
+    const afterUpdate = todos.map((todo)=>
+      todo.id === id ? {...todo , title : text } : todo
+    )
+    setTodos(afterUpdate)
+  }
+
 
   return (
     <div>
@@ -38,6 +45,7 @@ function App() {
             onDelete={handleDelete}
             onToggle={handleToggle}
             completed = {todo.completed}
+            onUpdate = {handleUpdate}
 
           />
         })
