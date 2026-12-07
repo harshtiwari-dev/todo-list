@@ -32,6 +32,7 @@ function TodoItem({ text, id, onDelete, onToggle, completed, onUpdate }) {
         setEditText(text);
         setEditMode(false);
     }
+    
     return (
         <div className="todo-item">
             <input type="checkbox" onChange={handleToggle} checked={completed} />

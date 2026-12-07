@@ -24,12 +24,25 @@ function App() {
     setTodos(afterToggle);
   }
 
-  function handleUpdate(id , text){
-    const afterUpdate = todos.map((todo)=>
-      todo.id === id ? {...todo , title : text } : todo
+
+  function handleUpdate(id, text) {
+    const afterUpdate = todos.map((todo) =>
+      todo.id === id ? { ...todo, title: text } : todo
     )
     setTodos(afterUpdate)
   }
+  const [filter, setFilter] = useState("all");
+  const visibleTodos = todos.filter((todo) => {
+    if (filter === "active") {
+      return !todo.completed;
+    } else if (filter === "completed") {
+      return todo.completed;
+    } else {
+      return true;
+    }
+  })
+  console.log(visibleTodos)
+
 
 
   return (
@@ -37,19 +50,22 @@ function App() {
       <h1>Todo List</h1>
       <TodoInput onAdd={handleTodo} />
       {
-        todos.map((todo) => {
+        visibleTodos.map((todo) => {
           return <TodoItem
             key={todo.id}
             text={todo.title}
             id={todo.id}
             onDelete={handleDelete}
             onToggle={handleToggle}
-            completed = {todo.completed}
-            onUpdate = {handleUpdate}
+            completed={todo.completed}
+            onUpdate={handleUpdate}
 
           />
         })
       }
+      <button onClick={() => setFilter("all")}>All</button>
+      <button onClick={() => setFilter("active")}>Active</button>
+      <button onClick={() => setFilter("completed")}>Completed</button>
     </div>
   )
 }
