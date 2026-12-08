@@ -6,7 +6,6 @@ function TodoInput({ onAdd }) {
 
     const [task, setTask] = useState("")
     function handleChange(event) {
-        console.log(event.target.value);
         setTask(event.target.value);
     }
     function handleAdd() {
