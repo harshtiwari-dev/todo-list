@@ -8,7 +8,6 @@ function TodoItem({ text, id, onDelete, onToggle, completed, onUpdate }) {
     }
     function handleToggle() {
         onToggle(id)
-        console.log(id)
     }
     const [editMode, setEditMode] = useState(false);
     console.log("EditMode :", editMode);
