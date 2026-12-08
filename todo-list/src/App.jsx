@@ -7,7 +7,7 @@ function App() {
 
   const [todos, setTodos] = useState(() => {
     const saved = localStorage.getItem("todos")
-    return saved !== null ? JSON.parse(saved) : [{ id: "1", title: "Gym Jaana", completed: false }, { id: "2", title: "Padhai Karna", completed: true }, { id: "3", title: "Code", completed: false }]
+    return saved !== null ? JSON.parse(saved) : []
   })
 
 
