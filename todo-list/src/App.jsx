@@ -51,7 +51,6 @@ function App() {
       return true;
     }
   })
-  console.log(visibleTodos)
 
 
 
