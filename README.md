@@ -26,14 +26,15 @@ A todo list app built with React to practice CRUD operations, component state an
 
 ```
 git clone https://github.com/harshtiwari-dev/todo-list
-cd todo-list
+cd todo-list/todo-list
 npm install
 npm run dev
 ```
+
 ## Live Demo
 
 [Live Demo](https://harshtiwari-dev.github.io/todo-list/)
 
 ## Author
 
-Harsh Tiwari, GitHub: [ harshtiwari-dev](https://github.com/harshtiwari-dev)
+Harsh Tiwari, GitHub: [harshtiwari-dev](https://github.com/harshtiwari-dev)
