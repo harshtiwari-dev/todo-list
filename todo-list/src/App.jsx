@@ -1,19 +1,19 @@
-import { useState ,useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 import TodoInput from './components/TodoInput'
 import TodoItem from './components/TodoItem'
 
 function App() {
 
-  const [todos, setTodos] = useState(()=>{
+  const [todos, setTodos] = useState(() => {
     const saved = localStorage.getItem("todos")
     return saved !== null ? JSON.parse(saved) : [{ id: "1", title: "Gym Jaana", completed: false }, { id: "2", title: "Padhai Karna", completed: true }, { id: "3", title: "Code", completed: false }]
   })
-  
-  
+
+
   useEffect(() => {
-  localStorage.setItem("todos", JSON.stringify(todos))
-}, [todos])
+    localStorage.setItem("todos", JSON.stringify(todos))
+  }, [todos])
 
   function handleTodo(text) {
     const newTodo = { id: crypto.randomUUID(), title: text, completed: false }
@@ -56,9 +56,14 @@ function App() {
 
 
   return (
-    <div>
+    <div className="app">
       <h1>Todo List</h1>
       <TodoInput onAdd={handleTodo} />
+      <div className='filters'>
+        <button onClick={() => setFilter("all")}>All</button>
+        <button onClick={() => setFilter("active")}>Active</button>
+        <button onClick={() => setFilter("completed")}>Completed</button>
+      </div>
       {
         visibleTodos.map((todo) => {
           return <TodoItem
@@ -73,9 +78,7 @@ function App() {
           />
         })
       }
-      <button onClick={() => setFilter("all")}>All</button>
-      <button onClick={() => setFilter("active")}>Active</button>
-      <button onClick={() => setFilter("completed")}>Completed</button>
+
     </div>
   )
 }

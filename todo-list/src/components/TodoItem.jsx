@@ -37,7 +37,7 @@ function TodoItem({ text, id, onDelete, onToggle, completed, onUpdate }) {
         <div className="todo-item">
             <input type="checkbox" onChange={handleToggle} checked={completed} />
             {
-                editMode ? <input onChange={handleText} value={editText} /> : <p className={completed ? "todo-done todo-text" : "todo-text"}>{text}</p>
+                editMode ? <input  className="edit-input" onChange={handleText} value={editText} /> : <p className={completed ? "todo-done todo-text" : "todo-text"}>{text}</p>
             }
 
             <button className="del-btn" onClick={handleDelete}>Delete</button>

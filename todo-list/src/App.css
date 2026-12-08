@@ -1,36 +1,97 @@
+:root {
+  --bg: #f6f0e4;
+  --text: #2b2a33;
+  --accent: #b5483a;
+  --border: #d8d0c1;
+}
+
+
+
+
+
+
+
+
 h1 {
-  color: tomato;
+  color: var(--accent);
 }
 
 .todo-text {
-  color: goldenrod;
-  font-size: 14px;
+  color: var(--text);
+  font-size: 16px;
   margin: 0;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .todo-item {
   padding: 12px;
-  border: 1px solid gray;
-  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
   margin: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .del-btn {
   padding: 8px;
-  border-radius: 10px;
-  margin-top: 8px;
-  background-color: rgb(223, 107, 81);
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: var(--bg);
+  border: none;
+  transition: opacity 0.2s;
 }
 
 .todo-input {
   padding: 12px;
-  border: 1px solid gray;
-  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
   margin: 8px;
   font-size: 16px;
 }
 
-.todo-done{
+.todo-done {
   text-decoration: line-through;
   color: gray;
+}
+
+.app {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.del-btn:hover {
+  opacity: 0.85;
+  cursor: pointer;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  font-family: "lora", serif;
+}
+
+button {
+  padding: 8px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--accent);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+}
+
+.edit-input {
+  flex: 1;
+  min-width: 0;
 }
