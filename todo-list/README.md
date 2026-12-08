@@ -1,16 +1,39 @@
-# React + Vite
+# Todo List
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A todo list app built with React to practice CRUD operations, component state and CSS.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Add, edit and delete todos
+- Mark todos as complete
+- Filter by All, Active and Completed
+- Todos are saved in the browser using localStorage
 
-## React Compiler
+## Built With
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- Vite
+- CSS (Flexbox and CSS variables)
 
-## Expanding the ESLint configuration
+## What I Learned
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Components, props and state
+- Updating arrays and objects without changing the original
+- Lifting state up and derived state
+- useEffect and localStorage
+
+## Run Locally
+
+```
+git clone https://github.com/harshtiwari-dev/todo-list
+cd todo-list
+npm install
+npm run dev
+```
+## Live Demo
+
+[Live Demo](https://harshtiwari-dev.github.io/todo-list/)
+
+## Author
+
+Harsh Tiwari, GitHub: [ harshtiwari-dev](https://github.com/harshtiwari-dev)
